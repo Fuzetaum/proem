@@ -1,4 +1,7 @@
 .DS_Store
 
+# Node.js stuff
+node_modules/
+
 # Output folder agents create and use to write runs manifests and tool outputs
 .runs/

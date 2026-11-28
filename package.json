@@ -1,0 +1,31 @@
+{
+  "name": "proem",
+  "version": "1.0.0",
+  "description": "Developer-friendly AI harness",
+  "keywords": [
+    "proem",
+    "ai",
+    "harness"
+  ],
+  "homepage": "https://github.com/Fuzetaum/proem#readme",
+  "bugs": {
+    "url": "https://github.com/Fuzetaum/proem/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fuzetaum/proem.git"
+  },
+  "license": "MIT",
+  "author": "Ricardo Fuzeto",
+  "type": "module",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "run:harness": "node .harness/harness.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}
