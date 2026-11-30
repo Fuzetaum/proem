@@ -1,8 +1,11 @@
 [tools]
-jq = "1.8.2"
 node = "26.13.1"
 yq = "4.54.3"
 
 [tasks.harness]
 description = "runs the harness's entrypoint, with the intended action as its first argument"
 run = "npm run run:harness"
+silent = "stdout"
+
+[settings]
+quiet = true

@@ -1,5 +1,3 @@
-import files from '../utils/files.ts';
-
 const [runFolder, stepName] = process.argv.slice(3);
 
 if (!runFolder) {
@@ -10,15 +8,15 @@ if (!stepName) {
     console.error('Step name required');
     process.exit(2);
 }
+if (!files.exists.step(runFolder, stepName)) {
+    console.error('Step does not exist');
+    process.exit(3);
+}
 
 const manifest = files.read.runManifest(runFolder);
 
-const stepIndex = manifest.steps.findIndex(step => step.name === stepName);
-if (stepIndex === -1) {
-    const content = files.read.stepTemplate();
-    content.name = stepName;
-    manifest.steps.push(content);
-}
-else { manifest.steps[stepIndex] = files.read.step(runFolder, stepName); }
+manifest.steps = manifest.steps.map(step =>
+    (step.name === stepName) ? files.read.step(runFolder, stepName) : step
+);
 
 files.write.runManifest(runFolder, manifest);
