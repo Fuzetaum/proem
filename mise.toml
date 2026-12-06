@@ -1,9 +1,52 @@
 [tools]
 node = "26.13.1"
-yq = "4.54.3"
+
+[tasks.add-parameter]
+description = "Runs the harness's \"add-parameter\" action, writing a new parameter and its value in the given run manifest. This action does not overwrite existing parameters."
+usage = '''
+    arg "<name>" help="Parameter name to be saved in the run manifest."
+    arg "<runfolder>" help="Name of the run folder whose manifest the new parameter is to be added to."
+    arg "<value>" help="Parameter value to be written in the run manifest."
+'''
+run = "npm run run:harness add-parameter ${usage_runfolder} ${usage_name} ${usage_value}"
+silent = "stdout"
+
+[tasks.add-step]
+description = "Runs the harness's \"add-step\" action, adding a new step to the run manifest's \"steps\" array. The new step is written with same name as \"stepname\", and \"status\" as \"not started\"."
+usage = '''
+    arg "<runfolder>" help="Name of the run folder whose manifest the new step is to be added to."
+    arg "<stepname>" help="Parameter value to be written in the run manifest."
+'''
+run = "npm run run:harness add-step ${usage_runfolder} ${usage_stepname}"
+silent = "stdout"
+
+[tasks.create-run-manifest]
+description = "Runs the harness's \"create-run-manifest\" action to create the given run folder's \"manifest.json\" file with no parameters or steps."
+usage = '''
+    arg "<runname>" help="Name given to the run to create its folder along with manifest file. The new run folder receives this name appended with the timestamp of creation instant."
+'''
+run = "npm run run:harness create-run-manifest ${usage_runname}"
+silent = "stdout"
+
+[tasks.replace-tokens]
+description = "Runs the harness's \"replace-tokens\" action, printing its output to stdout to enable pipe automation."
+usage = '''
+    arg "<filepath>" help="Prompt file to replace tokens, in \"folder/file-name\" format."
+    arg "[runfolder]" help="Name of the run folder to read parameter values from, when needed."
+'''
+run = "npm run run:harness replace-tokens ${usage_filepath} ${usage_runfolder} | awk '/^---$/ {found=1} found'"
+
+[tasks.update-step]
+description = "Runs the harness's \"update-step\" action, copying the step's manifest content into its corresponding step item in the run manifest's \"steps\" array."
+usage = '''
+    arg "<runfolder>" help="Name of the run folder whose manifest will be updated."
+    arg "<stepname>" help="Name of the step whose manifest will be written into its run manifest."
+'''
+run = "npm run run:harness update-step ${usage_runfolder} ${usage_stepname}"
+silent = "stdout"
 
 [tasks.harness]
-description = "runs the harness's entrypoint, with the intended action as its first argument"
+description = "Runs the harness's entrypoint, with the intended action as its first argument. This task omits all output, and so is to be used only for actions that do not use stdout to handover any output."
 run = "npm run run:harness"
 silent = "stdout"
 

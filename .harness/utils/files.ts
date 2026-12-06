@@ -14,6 +14,8 @@ export default {
     },
 
     read: {
+        file: (fullPath: string) => readFileSync(path.resolve(paths.harness_folder, '..', fullPath), 'utf-8'),
+
         runManifest: (runFolderName: string) => JSON.parse(
             readFileSync(path.resolve(paths.runs_folder, runFolderName, FILE_NAMES.runManifest), 'utf-8')
         ) as RunManifest,
