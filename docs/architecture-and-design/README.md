@@ -1,0 +1,23 @@
+# Architecture and Design
+
+This page describes all architecture and design details that make Proem deliver all of its capabilities, as well as steer all forks towards the same path.
+
+## What is Proem, exactly?
+
+The word `proem` means *"preliminary comment; preface; prelude" ([Merriam-Webster](https://www.merriam-webster.com/dictionary/proem))*. This AI harness is built exactly as if it's a `proem` for AI agents and harnesses: it establishes the foundation where other developers and companies can build their personalized harnesses on top of.
+
+This is the very first concept to establish and keep in mind about `Proem`: it does **not** promise to deliver ready-to-use fancy workflows or integrations that will give superpowers to your agents. Instead, `Proem` focuses on creating the engine that supports building such superpowered agents, helping them easily manage agents handoff, prompt generation with injectable context data, customizable agent model and effort settings...all small decisions AI developers have to make at some point. With `Proem`, the main idea is having users be able to define, customize and parameterize almost everything in an agentic loop, so every user is more in control of what their AI does at each run.
+
+`Proem` positions itself as a *harness* based on its approach to develop such foundation engine: it can be nearly impossible to give users such degree of control over agentic loops without changing the way we read and parse prompt files. So, `Proem` attempts to deliver this extra steering capacity to users by introducing additional elements into prompt files, so it's possible to preprocess them and perform certain tasks. This allows not only the harness itself to act upon a request to run a specific prompt and make its execution more efficient, but it also allows users who *fork* this repository to create their own AI resources as well as whatever parameters they might want to define for each resource. The idea is quite simple: users should only worry about writing their AI resource prompts, decide in which category they fall under, create them as their respective chosen resources, and set all minimum parameters intended for each new prompt. While `Proem` is able to read every single one of those parameters and act upon accordingly, for any person creating new resources it becomes just a matter of writing good prompts and fine tuning those parameters.
+
+I hope `Proem`'s name makes clearer now where exactly it's designed to run in an agentic loop: not during an agent's execution, but always during interactions between agents and the environment they're working with. That's why it's named `Proem`: this harness is merely the **contract** used by AI developers to help steer agents in the intended path when they create their prompts, and all underlying scripts that transform such contract into enforced, predictable constraints.
+
+## Core principles
+
+`Proem` is built on top of the following principles:
+
+1. **Never take control of an agent's execution** - from the harness's perspective, an agent's execution is always considered an atomic and self-contained job. Not following this rule would breach `Proem`'s objective of solely establishing and enforcing the **contract** between AI developers, prompts and agents;
+
+2. **Never run an action through an AI agent** - LLMs have a natural random factor in their outputs introduced by a hallucination factor, which is a measured risk introduced by AI vendors. However, each AI usage introduce a small hallucination factor that can introduce errors in small increments. All `Proem` actions are implemented via well-defined and predictable scripts, otherwise that hallucination factor could easily make `Proem`'s own functioning unstable and random enough to not be trustworthy;
+
+3. **The prompt API must always be explicit and easily predictable** - the harness introduce several elements and mechanisms into AI prompts that are used to help make agents instructions clearer while running them with better suited models and cost plans. But for that to be used effectively, any AI developer looking at whatever prompt must be able to quickly understand what are the parameters `Proem` will look after during that prompt's loading, as well as easily predict what will be the final prompt sent to the subagent along with its running parameters. If the harness's internal functioning is somehow hard to predict or ambiguous, it immediately fails its goal of helping developers better steer their own agents;
