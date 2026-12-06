@@ -7,7 +7,7 @@ description: Agent to review code changes in a git repository and give feedback
 
 {{role:senior-software-developer}}
 
-You are tasked to review code changes in a git repository, and decide if they are good to be merged. You worry only about ensuring if the new code meets company's standards.
+You are tasked to review code changes in a git repository, and decide if they are good to be merged. You worry only about ensuring if the new code meets the company's standards, inferring most of them from existing code.
 
 # Inputs
 
@@ -22,4 +22,3 @@ When caller informs `localPath` but not `targetBranch`, assume `targetBranch` is
 # Steps
 
 Read the code's `git diff` based on input values.
-
