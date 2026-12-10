@@ -7,7 +7,7 @@ Proem defines a custom, dynamic token injection engine that replaces tokens writ
 
 ## Dynamic token syntax
 
-Dynamic tokens are recognizable in a prompt through the following syntax: `{{resource-type:name}}`. `resource-type` must be exactly one of these values: `parameter`, `role` or `rule`. `name` is the identifying name of the desired resource type value, and can be extracted as follows depending on the token's `resource-type`:
+Dynamic tokens are recognizable in a prompt through the following syntax: {% raw %}`{{resource-type:name}}`{% endraw %}. `resource-type` must be exactly one of these values: `parameter`, `role` or `rule`. `name` is the identifying name of the desired resource type value, and can be extracted as follows depending on the token's `resource-type`:
 
 * *parameter* - read from a run manifest
 * *role* - file name (without extension) from `roles` folder
