@@ -12,6 +12,6 @@
   },
   "include": [
     ".harness/**/**.ts",
-    "global.d.ts"
+    ".harness/@types/**/**.d.ts",
   ]
 }

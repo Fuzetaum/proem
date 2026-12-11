@@ -18,23 +18,23 @@ export default {
 
         runManifest: (runFolderName: string) => JSON.parse(
             readFileSync(path.resolve(paths.runs_folder, runFolderName, FILE_NAMES.runManifest), 'utf-8')
-        ) as RunManifest,
+        ) as RunManifest.Data,
 
         runManifestTemplate: () => JSON.parse(
             readFileSync(path.resolve(paths.harness_folder, 'run-manifest', 'template-manifest.json'), 'utf-8')
-        ) as RunManifest,
+        ) as RunManifest.Data,
 
         step: (runFolderName: string, stepName: string) => JSON.parse(
             readFileSync(path.resolve(paths.runs_folder, runFolderName, stepName, FILE_NAMES.stepManifest), 'utf-8')
-        ) as RunManifestStep,
+        ) as RunManifest.Step.Data,
 
         stepTemplate: () => JSON.parse(
             readFileSync(path.resolve(paths.harness_folder, 'run-manifest', 'template-step.json'), 'utf-8')
-        ) as RunManifestStep,
+        ) as RunManifest.Step.Data,
     },
 
     write: {
-        runManifest: (runFolderName: string, newContent: RunManifest) =>
+        runManifest: (runFolderName: string, newContent: RunManifest.Data) =>
             writeFileSync(path.resolve(paths.runs_folder, runFolderName, FILE_NAMES.runManifest), JSON.stringify(newContent, null, 2)),
     },
 };
