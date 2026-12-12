@@ -14,5 +14,3 @@ The table below shows each adapter tested for Proem and a summary of most recent
 
 | Adapter | Latest working version | Latest working test date | Latest non-working version | Latest non-working test date |
 |---------|------------------------|--------------------------|----------------------------|------------------------------|
-| Claude | [2.1.330](https://code.claude.com/docs/en/changelog#2-1-330) | 2026-11-27 | - | - |
-| Cursor | [2026.09.15](https://cursor.com/docs/cli/changelog#sep-15-2026) | 2026-11-27 | - | - |

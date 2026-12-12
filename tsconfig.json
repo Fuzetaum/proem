@@ -1,17 +1,22 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
     "types": ["node"],
     "noEmit": true,
     "strict": true,
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@harness/utils/*": ["./dummy"],
+      "@harness/*": ["./.harness/engine/*", "./.harness/actions/*"]
+    }
   },
   "include": [
     ".harness/**/**.ts",
-    ".harness/@types/**/**.d.ts",
+    ".harness/engine/@types/**/**.d.ts"
   ]
 }

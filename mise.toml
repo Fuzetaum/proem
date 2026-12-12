@@ -36,6 +36,19 @@ usage = '''
 '''
 run = "npm run run:harness replace-tokens ${usage_filepath} ${usage_runfolder} | awk '/^---$/ {found=1} found'"
 
+[tasks.run-agent]
+description = "Runs the harness's \"run-agent\" action, spawning a new AI agent based on the prompt file and run folder provided."
+usage = '''
+    arg "<filepath>" help="Prompt file to replace tokens, in \"folder/file-name\" format."
+    arg "<runfolder>" help="Name of the run folder to read parameter values from, when needed."
+    arg "[adapter]" {
+        help "AI vendor adapter to be used. Not needed when prompt has a default adapter setting."
+        choices "antigravity" "claude" "cursor"
+    }
+'''
+run = "mise run replace-tokens ${usage_filepath} ${usage_runfolder} | npm run run:harness run-agent ${usage_runfolder} ${usage_adapter}"
+#silent = "stdout"
+
 [tasks.update-step]
 description = "Runs the harness's \"update-step\" action, copying the step's manifest content into its corresponding step item in the run manifest's \"steps\" array."
 usage = '''

@@ -1,12 +1,14 @@
-import Adapter from './Adapter.ts';
+import Adapter from './Adapter';
 
 export class Cursor extends Adapter {
     readonly command: AI.Adapter.Command = {
         base: 'agent -p',
-        effort: { flag: 'effort', values: [] },
+        effort: { flag: '', values: ['low', 'medium', 'high', 'xhigh'] },
         model: { flag: 'model', values: [] },
         workingDirectoryFlag: 'workspace',
     };
+
+    protected override getEffort(_: string): string { return ''; }
 
     protected override getWorkingDirectories(paths: string[]) {
         const trimmedFlag = this.command.workingDirectoryFlag.trim();
@@ -16,7 +18,7 @@ export class Cursor extends Adapter {
         const trimmedPath = paths[0].trim();
         if (trimmedPath.length === 0) return '';
 
-        return `--${trimmedFlag} ${trimmedPath}`;
+        return `--${trimmedFlag} '${trimmedPath}'`;
     };
 }
 

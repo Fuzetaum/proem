@@ -1,4 +1,4 @@
-import Adapter from './Adapter.ts';
+import Adapter from './Adapter';
 
 export class Claude extends Adapter {
     readonly command: AI.Adapter.Command = {

@@ -4,13 +4,14 @@ declare namespace AI {
     namespace Adapter {
         interface Command {
             base: string;
-            effort: Effort;
-            model: Model;
+            effort?: Effort;
+            model?: Model;
             workingDirectoryFlag: string;
         }
 
         interface Description {
             command: Command;
+            getCommand(effort: string, model: string, workingDirectories: string[]): string;
         }
 
         interface Effort {
@@ -21,6 +22,20 @@ declare namespace AI {
         interface Model {
             flag: string;
             values: string[];
+        }
+    }
+
+    namespace Prompt {
+        interface Frontmatter {
+            name: string;
+            description: string;
+            adapters?: Adapter[];
+        }
+
+        interface Adapter {
+            name: string;
+            effort?: string;
+            model?: string;
         }
     }
 }

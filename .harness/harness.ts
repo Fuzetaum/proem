@@ -1,8 +1,16 @@
-import files from './utils/files.ts';
-import paths from './utils/paths.ts';
+import args from './engine/utils/args';
+import errors from './engine/utils/errors';
+import files from './engine/utils/files';
+import paths from './engine/utils/paths';
 
+globalThis.args = args;
 globalThis.files = files;
 globalThis.paths = paths;
+
+globalThis.GenericHarnessError = errors.GenericHarnessError;
+globalThis.InvalidArgError = errors.InvalidArgError;
+globalThis.InvalidStdinModeError = errors.InvalidStdinModeError;
+globalThis.MissingCompatibleAdapterConfigurationError = errors.MissingCompatibleAdapterConfigurationError;
 
 const [action] = process.argv.slice(2);
 

@@ -1,4 +1,4 @@
-import { globSync } from 'fs';
+import { existsSync } from 'fs';
 import path from 'path';
 
 const PATH_FOLDER_HARNESS = (() => {
@@ -9,8 +9,8 @@ const PATH_FOLDER_HARNESS = (() => {
 
 export default {
     action: (name: string) => {
-        const matches = globSync(`**/${name}.ts`, { cwd: PATH_FOLDER_HARNESS, exclude: ['utils'] });
-        return matches.length === 1 ? path.resolve(PATH_FOLDER_HARNESS, matches[0]) : undefined;
+        return existsSync(path.resolve(PATH_FOLDER_HARNESS, 'actions', `${name}.ts`)) ?
+            path.resolve(PATH_FOLDER_HARNESS, 'actions', `${name}.ts`) : undefined;
     },
 
     harness_folder: PATH_FOLDER_HARNESS,

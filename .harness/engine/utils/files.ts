@@ -21,7 +21,7 @@ export default {
         ) as RunManifest.Data,
 
         runManifestTemplate: () => JSON.parse(
-            readFileSync(path.resolve(paths.harness_folder, 'run-manifest', 'template-manifest.json'), 'utf-8')
+            readFileSync(path.resolve(paths.harness_folder, 'actions', 'template-manifest.json'), 'utf-8')
         ) as RunManifest.Data,
 
         step: (runFolderName: string, stepName: string) => JSON.parse(
@@ -29,7 +29,7 @@ export default {
         ) as RunManifest.Step.Data,
 
         stepTemplate: () => JSON.parse(
-            readFileSync(path.resolve(paths.harness_folder, 'run-manifest', 'template-step.json'), 'utf-8')
+            readFileSync(path.resolve(paths.harness_folder, 'actions', 'template-step.json'), 'utf-8')
         ) as RunManifest.Step.Data,
     },
 
