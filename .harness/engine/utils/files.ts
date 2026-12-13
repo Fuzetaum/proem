@@ -1,4 +1,9 @@
-import { existsSync, readFileSync, writeFileSync } from 'fs';
+import {
+    existsSync,
+    mkdirSync,
+    readFileSync,
+    writeFileSync,
+} from 'fs';
 import path from 'path';
 
 const FILE_NAMES = {
@@ -34,7 +39,14 @@ export default {
     },
 
     write: {
-        runManifest: (runFolderName: string, newContent: RunManifest.Data) =>
-            writeFileSync(path.resolve(paths.runs_folder, runFolderName, FILE_NAMES.runManifest), JSON.stringify(newContent, null, 2)),
+        runManifest: (runFolderName: string, newContent: RunManifest.Data) => {
+            const manifestPath = path.resolve(paths.runs_folder, runFolderName, FILE_NAMES.runManifest);
+            mkdirSync(path.dirname(manifestPath), { recursive: true });
+            writeFileSync(
+                manifestPath,
+                JSON.stringify(newContent, null, 2),
+                { encoding: 'utf-8' },
+            );
+        }
     },
 };

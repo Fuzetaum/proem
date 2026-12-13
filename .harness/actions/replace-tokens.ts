@@ -1,18 +1,12 @@
-const [sourceFile, runFolder] = process.argv.slice(3);
+import path from 'path';
 
-if (!sourceFile) {
-    console.error('Source file required');
-    process.exit(1);
-}
+const [sourceFile, rawRunFolder] = args.read.scriptArgs(String, args.parser.Optional.String);
 
 const sourceFilePath = (() => {
-    const typeSlice = sourceFile.slice(-6);
-    if (typeSlice.endsWith('.md')) return sourceFile;
-    if (typeSlice.includes('.')) {
-        console.error(`Unsupported resource file extension "'.'.concat(typeSlice.split('')[1])"`);
-        process.exit(2);
-    }
-    return sourceFile.concat('.md');
+    const extension = path.extname(sourceFile);
+    if (extension === '.md') return sourceFile;
+    if (extension === '') return sourceFile.concat('.md');
+    throw new InvalidArgError(`Invalid source file extension "${extension}"`);
 })();
 
 const REPLACEMENT_TOKEN_TYPES = {
@@ -24,15 +18,11 @@ const REPLACEMENT_TOKEN_TYPES = {
 let content = files.read.file(sourceFilePath);
 const tokens = content.match(/\{\{[^}]*:[^}]*\}\}/g);
 
+let parameters: Record<string, string> = {};
 if (tokens?.some(token => token.includes("parameter"))) {
-    if (!runFolder) {
-        console.error("Run folder required");
-        process.exit(3);
-    }
-    if (!files.exists.runManifest(runFolder)) {
-        console.error("Run manifest missing");
-        process.exit(4);
-    }
+    if (rawRunFolder === undefined) throw new InvalidArgError(`Source file "${sourceFile}" has parameter-type tokens, but no run folder was provided`);
+    const runFolder = args.parser.RunFolder(rawRunFolder);
+    parameters = files.read.runManifest(runFolder).parameters;
 }
 
 tokens?.forEach(token => {
@@ -44,7 +34,7 @@ tokens?.forEach(token => {
 
     switch (tokenType) {
         case "parameter":
-            const parameter = files.read.runManifest(runFolder).parameters[tokenName];
+            const parameter = parameters[tokenName];
             if (!parameter) {
                 console.error(`Parameter "${tokenName}" missing`);
                 process.exit(6);

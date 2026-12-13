@@ -1,5 +1,10 @@
 declare namespace AI {
-    type Vendor = 'antigravity' | 'claude' | 'cursor';
+    interface RunnableCommand {
+        vendorBinary: string;
+        args: string[];
+    }
+
+    type Vendor = 'antigravity' | 'claude' | 'grokBuild';
 
     namespace Adapter {
         interface Command {
@@ -11,7 +16,7 @@ declare namespace AI {
 
         interface Description {
             command: Command;
-            getCommand(effort: string, model: string, workingDirectories: string[]): string;
+            getCommand(effort: string, model: string, workingDirectories: string[]): RunnableCommand;
         }
 
         interface Effort {

@@ -1,26 +1,9 @@
-const [runFolder, name, value] = process.argv.slice(3);
+const [runFolder, name, value] = args.read.scriptArgs(args.parser.RunFolder, String, String);
 
-if (!runFolder) {
-    console.error('Folder name required');
-    process.exit(1);
-}
-if (!name || !value) {
-    console.error('Property and value required');
-    process.exit(2);
-}
+const manifest = files.read.runManifest(runFolder);
 
-if (!files.exists.runManifest(runFolder)) {
-    console.error('Manifest do not exist');
-    process.exit(3);
-}
+if (manifest.parameters[name]) throw new RunParameterOverwriteError(`Parameter "${name}" is already declared for run "${runFolder}"`);
 
-const content = files.read.runManifest(runFolder);
+manifest.parameters[name] = value;
 
-if (content.parameters[name]) {
-    console.error('Parameters are read-only');
-    process.exit(4);
-}
-
-content.parameters[name] = value;
-
-files.write.runManifest(runFolder, content);
+files.write.runManifest(runFolder, manifest);

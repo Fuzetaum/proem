@@ -1,17 +1,7 @@
-const [runFolder, stepName] = process.argv.slice(3);
+const [runFolder, stepName] = args.read.scriptArgs(args.parser.RunFolder, String);
 
-if (!runFolder) {
-    console.error('Folder name required');
-    process.exit(1);
-}
-if (!stepName) {
-    console.error('Step name required');
-    process.exit(2);
-}
-if (files.exists.step(runFolder, stepName)) {
-    console.error('Step already exists');
-    process.exit(3);
-}
+if (!stepName || stepName.trim() === '') throw new InvalidArgError(`Step name is required`);
+if (files.exists.step(runFolder, stepName)) throw new InvalidArgError(`Step already exists`);
 
 const manifest = files.read.runManifest(runFolder);
 
@@ -21,3 +11,5 @@ manifest.steps.push({
 });
 
 files.write.runManifest(runFolder, manifest);
+
+// TODO Add creation of new step folder and manifest

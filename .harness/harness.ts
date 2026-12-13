@@ -11,6 +11,7 @@ globalThis.GenericHarnessError = errors.GenericHarnessError;
 globalThis.InvalidArgError = errors.InvalidArgError;
 globalThis.InvalidStdinModeError = errors.InvalidStdinModeError;
 globalThis.MissingCompatibleAdapterConfigurationError = errors.MissingCompatibleAdapterConfigurationError;
+globalThis.RunParameterOverwriteError = errors.RunParameterOverwriteError;
 
 const [action] = process.argv.slice(2);
 

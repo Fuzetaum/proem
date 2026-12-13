@@ -4,8 +4,8 @@ node = "26.13.1"
 [tasks.add-parameter]
 description = "Runs the harness's \"add-parameter\" action, writing a new parameter and its value in the given run manifest. This action does not overwrite existing parameters."
 usage = '''
-    arg "<name>" help="Parameter name to be saved in the run manifest."
     arg "<runfolder>" help="Name of the run folder whose manifest the new parameter is to be added to."
+    arg "<name>" help="Parameter name to be saved in the run manifest."
     arg "<value>" help="Parameter value to be written in the run manifest."
 '''
 run = "npm run run:harness add-parameter ${usage_runfolder} ${usage_name} ${usage_value}"

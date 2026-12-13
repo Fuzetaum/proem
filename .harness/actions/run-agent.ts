@@ -2,8 +2,8 @@ import { execFileSync } from 'child_process';
 
 import frontmatter from '@harness/frontmatter';
 
-const [runFolder, adapterName] = args.read.scriptArgs(args.parse.runFolder, String);
-const adapter = args.parse.ai.adapter(adapterName);
+const [runManifest, adapterName] = args.read.scriptArgs(args.parser.RunManifestFromFolder, args.parser.String);
+const adapter = args.parser.AI.Adapter(adapterName);
 
 const prompt = await args.read.stdin();
 
@@ -14,8 +14,12 @@ const adapterSettings = data.adapters?.find(adapter => ['default', adapterName].
 if (!adapterSettings) throw new MissingCompatibleAdapterConfigurationError(`Prompt file does not support adapter "${adapterName}"`);
 
 const command = adapter.getCommand(adapterSettings.effort ?? '', adapterSettings.model ?? '', ['.']);
-const commandBase = command.split(' ')[0];
-const commandArgs = command.split(' ').slice(1).concat(frontmatter.strip(prompt));
 
-const response = execFileSync(commandBase, commandArgs, { encoding: 'utf-8', stdio: ['ignore','pipe','pipe'] });
+// TODO pass prompt through run data preprocessing to prepare for execution
+
+const response = execFileSync(
+    command.vendorBinary,
+    command.args.concat(frontmatter.strip(prompt)),
+    { encoding: 'utf-8', stdio: ['ignore','pipe','pipe'] },
+);
 console.log(response);

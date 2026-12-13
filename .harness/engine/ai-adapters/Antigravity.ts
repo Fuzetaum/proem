@@ -16,21 +16,23 @@ export class Antigravity extends Adapter {
     }
 
     override getCommand(effort: string, model: string, workingDirectories: string[]) {
-        return [
-            this.command.base,
-            this.getCombinedModel(model, effort),
-            this.getWorkingDirectories(workingDirectories),
-            '-p',
-        ].filter(entry => entry.trim().length > 1).join(' ');
+        return {
+            vendorBinary: this.command.base,
+            args: [
+                ...this.getCombinedModel(model, effort),
+                ...this.getWorkingDirectories(workingDirectories),
+                '-p',
+            ],
+        } as AI.RunnableCommand;
     };
 
     private getCombinedModel(model: string, effort: string) {
         const fullName = `${model}-${effort}`;
 
-        if (!this.command.model!.values.includes(fullName)) return '';
-        if (effort.trim() === '') return '';
+        if (!this.command.model!.values.includes(fullName)) return [];
+        if (effort.trim() === '') return [];
 
-        return `--${this.command.model!.flag} ${fullName}`;
+        return [`--${this.command.model!.flag}`, `${fullName}`];
     }
 }
 

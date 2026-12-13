@@ -12,6 +12,7 @@ declare global {
     var InvalidStdinModeError: typeof ErrorTypes.InvalidStdinModeError;
     var InvalidArgError: typeof ErrorTypes.InvalidArgError;
     var MissingCompatibleAdapterConfigurationError: typeof ErrorTypes.MissingCompatibleAdapterConfigurationError;
+    var RunParameterOverwriteError: typeof ErrorTypes.RunParameterOverwriteError;
 }
 
 export {};
